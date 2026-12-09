@@ -49,7 +49,8 @@ export default function CookieConsent() {
           Wir verwenden technisch notwendige Speicherung (Cookie-Einstellung). Google Maps und
           YouTube laden wir nur nach Ihrer Einwilligung. Es gibt kein Google Analytics auf dieser
           Website. Details in der{" "}
-          <a href="/datenschutz">Datenschutzerklärung</a>.
+          <a href="/datenschutz">Datenschutzerklärung</a> und unter{" "}
+          <a href="/cookies">Cookies</a>.
         </p>
         <div className="cookie-consent__actions">
           <button type="button" className="btn btn--secondary" onClick={() => choose("essential")}>

@@ -48,7 +48,9 @@ export type RoutePath =
   | "/ersatzteile"
   | "/kontakt"
   | "/impressum"
-  | "/datenschutz";
+  | "/datenschutz"
+  | "/agb"
+  | "/cookies";
 
 export type PageDef = {
   path: RoutePath;
@@ -164,6 +166,30 @@ export const PAGES: Record<RoutePath, PageDef> = {
     ogHeight: 85,
     indexable: false,
     breadcrumbName: "Datenschutz",
+  },
+  "/agb": {
+    path: "/agb",
+    title: "AGB / Nutzungsbedingungen | FixBike Koblenz",
+    description:
+      "Allgemeine Geschäftsbedingungen von FixBike Online: Verleih, Verkauf und Ersatzteile in Koblenz. Vertrag erst nach Bestätigung, keine Online-Zahlung.",
+    ogImage: `${SITE_ORIGIN}/images/fixbike-logo.png`,
+    ogImageAlt: "FixBike Logo",
+    ogWidth: 160,
+    ogHeight: 85,
+    indexable: false,
+    breadcrumbName: "AGB",
+  },
+  "/cookies": {
+    path: "/cookies",
+    title: "Cookies | FixBike Koblenz",
+    description:
+      "Cookie-Hinweise von FixBike Online: notwendige Speicherung der Einwilligung und optionale Karten- und Videoinhalte.",
+    ogImage: `${SITE_ORIGIN}/images/fixbike-logo.png`,
+    ogImageAlt: "FixBike Logo",
+    ogWidth: 160,
+    ogHeight: 85,
+    indexable: false,
+    breadcrumbName: "Cookies",
   },
 };
 

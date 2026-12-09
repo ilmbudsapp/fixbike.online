@@ -15,6 +15,8 @@ export const PRERENDER_PATHS = [
   "/kontakt",
   "/impressum",
   "/datenschutz",
+  "/agb",
+  "/cookies",
   "/__404",
 ] as const;
 

@@ -1,5 +1,13 @@
-import { CONTACT } from "../fixbikeConstants";
-import { impressum, privacyPolicy } from "../legal/legalContent";
+import { useEffect, useState } from "react";
+import { Link } from "react-router";
+
+import {
+  clearConsent,
+  getConsent,
+  setConsent,
+  type ConsentChoice,
+} from "../lib/consent";
+import { cookieNotice, impressum, privacyPolicy, terms } from "../legal/legalContent";
 
 function LegalBlock({
   title,
@@ -44,33 +52,64 @@ export function ImpressumPage() {
         sections={impressum.sections}
       />
       <div className="legal container container--wide">
-        <section className="legal__section">
-          <h2>AGB (Allgemeine Geschäftsbedingungen)</h2>
-          <p className="legal__paragraph">
-            Diese AGB gelten für alle Aufträge zwischen FixBike und dem Kunden.
-            Alle Preise verstehen sich inklusive der gesetzlichen Mehrwertsteuer,
-            sofern USt ausgewiesen wird (Kleinunternehmerregelung siehe unten).
-            Gewährleistungsansprüche richten sich nach den gesetzlichen
-            Bestimmungen. Änderungen und Ergänzungen bedürfen der Schriftform.
-          </p>
-        </section>
-        <section className="legal__section">
-          <h2>Widerrufsbelehrung</h2>
-          <p className="legal__paragraph">
-            Verbrauchern steht ein 14-tägiges Widerrufsrecht zu. Der Widerruf ist
-            zu richten an: FixBike, {CONTACT.street}, {CONTACT.zipCity},{" "}
-            {CONTACT.email}. Bei bereits begonnener Dienstleistung mit
-            ausdrücklicher Zustimmung des Verbrauchers erlischt das Widerrufsrecht
-            nach vollständiger Erbringung der Leistung.
-          </p>
-        </section>
-        <section className="legal__section">
-          <h2>Kleinunternehmerregelung (§ 19 UStG)</h2>
-          <p className="legal__paragraph">
-            Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Es wird daher keine
-            Umsatzsteuer ausgewiesen.
-          </p>
-        </section>
+        <p className="legal__paragraph">
+          Vertragsbedingungen: <Link to="/agb">AGB / Nutzungsbedingungen</Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export function AgbPage() {
+  return (
+    <section className="section">
+      <LegalBlock title={terms.title} subtitle={terms.subtitle} sections={terms.sections} />
+    </section>
+  );
+}
+
+export function CookiesPage() {
+  const [choice, setChoice] = useState<ConsentChoice | "none" | "unknown">("unknown");
+
+  useEffect(() => {
+    const sync = () => setChoice(getConsent()?.choice ?? "none");
+    sync();
+    window.addEventListener("fixbike-consent-change", sync);
+    return () => window.removeEventListener("fixbike-consent-change", sync);
+  }, []);
+
+  const status =
+    choice === "all"
+      ? "Aktuell: Alle akzeptieren — Google Maps und YouTube dürfen geladen werden."
+      : choice === "essential"
+        ? "Aktuell: Nur notwendige Speicherung — Google Maps und YouTube bleiben blockiert."
+        : choice === "none"
+          ? "Aktuell: noch keine Auswahl gespeichert."
+          : "Auswahl wird gelesen …";
+
+  return (
+    <section className="section">
+      <LegalBlock
+        title={cookieNotice.title}
+        subtitle={cookieNotice.subtitle}
+        sections={cookieNotice.sections}
+      />
+      <div className="legal container container--wide">
+        <p className="legal__paragraph">{status}</p>
+        <div className="cookie-page__actions">
+          <button type="button" className="btn btn--secondary" onClick={() => setConsent("essential")}>
+            Nur notwendige
+          </button>
+          <button type="button" className="btn btn--primary" onClick={() => setConsent("all")}>
+            Alle akzeptieren
+          </button>
+          <button type="button" className="btn btn--ghost" onClick={() => clearConsent()}>
+            Auswahl löschen
+          </button>
+        </div>
+        <p className="legal__paragraph">
+          Weitere Informationen: <Link to="/datenschutz">Datenschutzerklärung</Link>
+        </p>
       </div>
     </section>
   );

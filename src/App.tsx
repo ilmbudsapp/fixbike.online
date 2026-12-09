@@ -5,7 +5,7 @@ import SiteLayout from "./SiteLayout";
 import ErsatzteilePage from "./pages/ErsatzteilePage";
 import HomePage from "./pages/HomePage";
 import KontaktPage from "./pages/KontaktPage";
-import { DatenschutzPage, ImpressumPage } from "./pages/LegalPage";
+import { AgbPage, CookiesPage, DatenschutzPage, ImpressumPage } from "./pages/LegalPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import VerkaufPage from "./pages/VerkaufPage";
 import VerleihPage from "./pages/VerleihPage";
@@ -22,6 +22,8 @@ function App() {
           <Route path="/kontakt" element={<KontaktPage />} />
           <Route path="/impressum" element={<ImpressumPage />} />
           <Route path="/datenschutz" element={<DatenschutzPage />} />
+          <Route path="/agb" element={<AgbPage />} />
+          <Route path="/cookies" element={<CookiesPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

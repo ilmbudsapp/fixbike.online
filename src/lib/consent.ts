@@ -41,3 +41,14 @@ export function setConsent(choice: ConsentChoice): ConsentRecord {
 export function consentNeedsPrompt(): boolean {
   return getConsent() === null;
 }
+
+export function clearConsent(): void {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    /* ignore */
+  }
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent("fixbike-consent-change"));
+  }
+}
